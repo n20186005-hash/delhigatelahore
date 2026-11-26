@@ -82,6 +82,7 @@ h3 { margin:.2rem 0 .6rem; font-size:1.35rem; }
 .faq summary { cursor:pointer; font-weight:800; }
 footer { background:#241713; color:#eadbc9; padding:3rem 0; }
 footer a { color:#fff; }
+footer .credit { color:#eadbc9; }
 .credit { font-size:.85rem; color:#6b584f; }
 .credit a { color:var(--brick-deep); }
 a.pill { text-decoration:none; }
