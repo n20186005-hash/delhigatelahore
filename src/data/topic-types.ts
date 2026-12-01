@@ -22,6 +22,21 @@ export interface TopicContent {
   faqs: [string, string][];
 }
 
+interface PlaceCopy {
+  hours: string;
+  mapLabel: string;
+  imageAlt: string;
+  sourcesTitle: string;
+  sources: { url: string; label: string }[];
+}
+
+interface TopicPlace extends Record<Locale, PlaceCopy> {
+  map: string;
+  latitude: number;
+  longitude: number;
+  image: { path: string; width: number; height: number; author: string; source: string; license: string };
+}
+
 export interface Topic {
   /** English URL path relative to /en/, e.g. "nearby/shahi-hammam". */
   slug: string;
@@ -29,6 +44,7 @@ export interface Topic {
   phase: TopicPhase;
   /** Slugs of genuinely related guides; must exist in TOPICS. */
   related: string[];
+  place?: TopicPlace;
   en: TopicContent;
   ur: TopicContent;
 }

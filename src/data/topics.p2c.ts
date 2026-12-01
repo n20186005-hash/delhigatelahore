@@ -186,7 +186,7 @@ export const TOPICS_P2C: Topic[] = [
     slug: 'full-day-lahore-itinerary',
     group: 'itineraries',
     phase: 'P2',
-    related: ['half-day-itinerary', 'delhi-gate-to-lahore-fort', 'nearby/lahore-fort', 'nearby/badshahi-mosque', 'food-near-delhi-gate'],
+    related: ['half-day-itinerary', 'delhi-gate-to-lahore-fort', 'nearby/lahore-fort', 'nearby/badshahi-mosque', 'food-near-delhi-gate', 'nearby/lahore-museum'],
     en: {
       title: 'Full-Day Lahore Heritage Itinerary from Delhi Gate',
       description:

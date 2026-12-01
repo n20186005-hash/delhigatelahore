@@ -25,7 +25,9 @@ const allowed = new Set([
   'bullets', 'faqs', 'slug', 'group', 'phase', 'related', 'const', 'export', 'import',
   'type', 'from', 'Topic', 'en', 'ur', 'src', 'data', 'topic', 'types', 'https', 'http',
   'com', 'pk', 'org', 'gop', 'gov', 'wiki', 'File', 'jpg', 'png', 'svg', 'px',
-  'Wikimedia', 'Commons', 'September', 'February', 'November', 'October'
+  'Wikimedia', 'Commons', 'September', 'February', 'November', 'October',
+  'hours', 'mapLabel', 'imageAlt', 'sourcesTitle', 'museum', 'galleriesMap', 'entrance',
+  'heritage', 'label'
 ]);
 
 for (const file of files) {

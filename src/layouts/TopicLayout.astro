@@ -18,7 +18,9 @@ const canonical = new URL(topicPath(locale, topic.slug), site).toString();
 const otherLocale: Locale = locale === 'en' ? 'ur' : 'en';
 const otherUrl = topicPath(otherLocale, topic.slug);
 const homeUrl = new URL(ui.homeUrl, site).toString();
-const ogImage = new URL('/images/og-cover.png', site).toString();
+const place = topic.place;
+const placeCopy = place?.[locale];
+const ogImage = new URL(place?.image.path ?? '/images/og-cover.png', site).toString();
 const alternates = topicAlternates(site, topic.slug);
 const related = relatedTopics(topic);
 const groupLabel = ui.groupLabels[topic.group];
@@ -40,7 +42,13 @@ const webPageSchema = {
     name: ui.siteName,
     url: homeUrl
   },
-  about: {
+  about: place ? {
+    '@type': 'Museum',
+    name: content.h1,
+    image: ogImage,
+    hasMap: place.map,
+    geo: { '@type': 'GeoCoordinates', latitude: place.latitude, longitude: place.longitude }
+  } : {
     '@type': 'TouristAttraction',
     '@id': `https://${attraction.DOMAIN_NAME}/#attraction`
   },
@@ -82,7 +90,7 @@ const faqSchema = {
 
 <meta name="geo.region" content={`${attraction.COUNTRY_CODE_2LETTER}-PB`} />
 <meta name="geo.placename" content={attraction.CITY_NAME} />
-<meta name="geo.position" content={`${attraction.LATITUDE};${attraction.LONGITUDE}`} />
+<meta name="geo.position" content={`${place?.latitude ?? attraction.LATITUDE};${place?.longitude ?? attraction.LONGITUDE}`} />
 
 <meta property="og:site_name" content={ui.siteName} />
 <meta property="og:locale" content={ui.ogLocale} />
@@ -118,6 +126,10 @@ const faqSchema = {
       <div class="section-kicker">{content.kicker} · {groupLabel}</div>
       <h1>{content.h1}</h1>
       <p class="lede">{content.lead}</p>
+      {place && placeCopy && <div class="nearby-hero-facts">
+        <span>{placeCopy.hours}</span>
+        <a href={place.map} target="_blank" rel="noopener noreferrer">{placeCopy.mapLabel} ↗</a>
+      </div>}
       {nearby && <div class="nearby-hero-facts">
         <span>{local(nearby.type, 'تاریخی مقام · لاہور اندرون شہر')}</span>
         <span>{local('Hours: confirm before visiting', 'اوقات: جانے سے پہلے تصدیق کریں')}</span>
@@ -185,19 +197,30 @@ const faqSchema = {
     </section>}
     <section class="topic-section">
       <div class="container topic-body">
-        {content.sections.map((section) => (
-          <article class="card">
-            <h2>{section.h}</h2>
-            {section.p?.map((paragraph) => <p>{paragraph}</p>)}
-            {section.bullets && (
-              <ul class="src-list">
-                {section.bullets.map((bullet) => <li>{bullet}</li>)}
-              </ul>
-            )}
-          </article>
+        {content.sections.map((section, index) => (
+          <Fragment>
+            <article class="card">
+              <h2>{section.h}</h2>
+              {section.p?.map((paragraph) => <p>{paragraph}</p>)}
+              {section.bullets && (
+                <ul class="src-list">
+                  {section.bullets.map((bullet) => <li>{bullet}</li>)}
+                </ul>
+              )}
+            </article>
+            {index === 0 && place && placeCopy && <figure class="card museum-photo">
+              <img src={place.image.path} alt={placeCopy.imageAlt} width={place.image.width} height={place.image.height} decoding="async" />
+              <figcaption class="credit">{local('Photo by', 'تصویر')}{' '}<a href={place.image.source}>{place.image.author}</a> · <a href={place.image.license}>CC BY 3.0</a></figcaption>
+            </figure>}
+          </Fragment>
         ))}
 
-        <article class="card topic-verification">
+        {placeCopy ? <article class="card topic-verification">
+          <h2>{placeCopy.sourcesTitle}</h2>
+          <ul class="src-list">
+            {placeCopy.sources.map(({ url, label }) => <li><a href={url}>{label}</a></li>)}
+          </ul>
+        </article> : <article class="card topic-verification">
           <h2>{ui.sourcesTitle}</h2>
           <p class="credit">{CHECK_NOTE[locale]}</p>
           <p class="map-links">
@@ -211,7 +234,7 @@ const faqSchema = {
             <li><a href={attraction.WIKIPEDIA_URL}>Wikipedia — Delhi Gate, Lahore</a></li>
             <li><a href={attraction.MET_OFFICE_URL}>Pakistan Meteorological Department</a></li>
           </ul>
-        </article>
+        </article>}
       </div>
     </section>
 
@@ -253,3 +276,22 @@ const faqSchema = {
   </footer>
 </body>
 </html>
+
+<style is:global>
+  .museum-photo {
+    justify-self: center;
+    width: 100%;
+    max-width: 44rem;
+    margin: 0;
+  }
+
+  .museum-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .museum-photo figcaption {
+    margin-block-start: 0.5rem;
+  }
+</style>

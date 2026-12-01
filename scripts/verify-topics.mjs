@@ -99,7 +99,7 @@ for (const loc of [...enTopics, ...urTopics]) {
   }
 }
 
-for (const [home, locale] of [['/', 'ur'], ['/en/', 'en']]) {
+for (const home of ['/', '/en/']) {
   const html = readHtml(home);
   if (!html.includes('id="guides"')) fail(home, 'homepage missing #guides cluster');
   const guideLinks = (html.match(/<ul class="guide-links">[\s\S]*?<\/ul>/g) || [])
@@ -125,7 +125,7 @@ const EXPECTED = [
   'best-time-to-visit', 'visitor-tips', 'accessibility', 'family-visit',
   'nearby/shahi-hammam', 'nearby/wazir-khan-mosque', 'nearby/shahi-guzargah',
   'nearby/gali-surjan-singh', 'nearby/chowk-wazir-khan', 'nearby/akbari-mandi',
-  'nearby/sunehri-mosque', 'nearby/lahore-fort', 'nearby/badshahi-mosque', 'nearby/roshnai-gate',
+  'nearby/sunehri-mosque', 'nearby/lahore-fort', 'nearby/lahore-museum', 'nearby/badshahi-mosque', 'nearby/roshnai-gate',
   'food-near-delhi-gate', 'breakfast-near-delhi-gate', 'tea-and-chai', 'street-food',
   'restaurants', 'akbari-mandi-shopping', 'traditional-bazaars', 'souvenirs-and-handicrafts',
   'history', 'architecture', 'walled-city-gates', 'royal-trail-history',
@@ -137,7 +137,7 @@ const missing = EXPECTED.filter((s) => !enSlugs.includes(s));
 const extra = enSlugs.filter((s) => !EXPECTED.includes(s));
 if (missing.length) fail('registry', `missing planned URLs: ${missing.join(', ')}`);
 if (extra.length) fail('registry', `unplanned URLs published: ${extra.join(', ')}`);
-if (!missing.length && !extra.length) pass('all 40 planned URLs match the report exactly');
+if (!missing.length && !extra.length) pass(`all ${EXPECTED.length} planned topic slugs are present`);
 
 console.log(`Checked ${checkedPages} topic pages, ${checkedLinks} internal links, ${locs.length} sitemap URLs.`);
 console.log(`Topics: ${enSlugs.length} (${enSlugs.length * 2} bilingual URLs).`);
