@@ -1,5 +1,7 @@
 ---
 import '../styles/global.css';
+import LahoreMap from '../components/LahoreMap.astro';
+import FoodWalk from '../components/FoodWalk.astro';
 import * as attraction from '../data/attraction';
 import { UI, CHECK_NOTE, type Locale, type Topic } from '../data/topic-types';
 import { topicPath, topicAlternates, relatedTopics } from '../data/topics';
@@ -27,6 +29,18 @@ const groupLabel = ui.groupLabels[topic.group];
 const nearby = getNearbyProfile(topic.slug);
 const nearbyUr = urNearby[topic.slug];
 const local = (en: string, ur: string) => locale === 'en' ? en : ur;
+const isMap = topic.slug === 'lahore-travel-map';
+const mapLinks = [
+  [[topicPath(locale, 'nearby/shahi-hammam'), local('Shahi Hammam guide','شاہی حمام کی رہنمائی')],
+   [topicPath(locale, 'nearby/wazir-khan-mosque'), local('Wazir Khan Mosque guide','مسجد وزیر خان کی رہنمائی')],
+   ['https://walledcitylahore.gop.pk/product/shahi-hammam/',local('Hammam admission','حمام میں داخلہ')]],
+  [['https://qal.punjab.gov.pk/contact_us',local('Library address in Bagh-e-Jinnah','باغ جناح میں لائبریری کا پتا')]],
+  [['https://walledcitylahore.gop.pk/shalimar-gardens/',local('Shalimar Gardens authority guide','شالامار باغ کی سرکاری رہنمائی')]],
+  [[topicPath(locale, 'nearby/lahore-museum'),local('Lahore Museum visitor guide','لاہور عجائب گھر کی رہنمائی')],
+   ['https://lahoremuseum.punjab.gov.pk/gallery',local('Museum gallery list','عجائب گھر کی گیلریاں')]],
+  [['https://sheikhupura.punjab.gov.pk/imp_places',local('Sheikhupura district landmarks','ضلع شیخوپورہ کے اہم مقامات')]],
+  [['https://www.punjabpolice.gov.pk/emergency_help',local('Punjab emergency numbers','پنجاب کے ہنگامی نمبر')]]
+];
 const nearbyMap = nearby ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(nearby.map)}` : '';
 
 const webPageSchema = {
@@ -115,7 +129,7 @@ const faqSchema = {
 <script is:inline type="application/ld+json" set:html={JSON.stringify(webPageSchema)}></script>
 <script is:inline type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)}></script>
 <script is:inline type="application/ld+json" set:html={JSON.stringify(faqSchema)}></script>
-<script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>
+{!isMap && <script is:inline async src="https://www.googletagmanager.com/gtag/js?id=G-HXM22WWPKP"></script>}
 </head>
 <body>
   <header class="tile-border topic-hero">
@@ -200,17 +214,22 @@ const faqSchema = {
     </section>}
     <section class="topic-section">
       <div class="container topic-body">
+        {isMap && <LahoreMap locale={locale} sections={content.sections} />}
         {content.sections.map((section, index) => (
           <Fragment>
             <article class="card">
-              <h2>{section.h}</h2>
+              <h2 id={isMap && index < 5 ? `route-${index+1}` : undefined}>{section.h}</h2>
               {section.p?.map((paragraph) => <p>{paragraph}</p>)}
               {section.bullets && (
                 <ul class="src-list">
                   {section.bullets.map((bullet) => <li>{bullet}</li>)}
                 </ul>
               )}
+              {isMap && <ul class="src-list">
+                {mapLinks[index].map(([url,label]) => <li><a href={url}>{label}</a></li>)}
+              </ul>}
             </article>
+            {isMap && index === 0 && <FoodWalk locale={locale} />}
             {index === 0 && place && placeCopy && <figure class="card museum-photo">
               <img src={place.image.path} alt={placeCopy.imageAlt} width={place.image.width} height={place.image.height} decoding="async" />
               <figcaption class="credit">{local('Photo by', 'تصویر')}{' '}<a href={place.image.source}>{place.image.author}</a> · <a href={place.image.license}>CC BY 3.0</a></figcaption>
@@ -225,7 +244,7 @@ const faqSchema = {
           </ul>
         </article> : <article class="card topic-verification">
           <h2>{ui.sourcesTitle}</h2>
-          <p class="credit">{CHECK_NOTE[locale]}</p>
+          <p class="credit">{isMap ? local('Check local access, prices and return transport on the day.', 'اسی روز مقامی رسائی، قیمتوں اور واپسی کی سواری کی تصدیق کریں۔') : CHECK_NOTE[locale]}</p>
           <p class="map-links">
             <a class="btn" href={attraction.MAPS_SHARE_URL} target="_blank" rel="noopener noreferrer">{ui.mapLabel} ↗</a>
             <a class="btn ghost" href={attraction.MAPS_DIRECTIONS_URL} target="_blank" rel="noopener noreferrer">{attraction.ATTRACTION_SHORT_NAME} ↗</a>

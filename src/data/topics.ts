@@ -3,10 +3,11 @@ import { GROUP_ORDER } from './topic-types';
 import { TOPICS_P0 } from './topics.p0';
 import { TOPICS_P1 } from './topics.p1';
 import { TOPICS_P2 } from './topics.p2';
+import { LAHORE_MAP } from './topics.p2-map';
 import { LAHORE_MUSEUM } from './topics.p2-museum';
 
 /** One entry per original topic. Translations are separate URLs, never counted here. */
-export const TOPICS: Topic[] = [...TOPICS_P0, ...TOPICS_P1, ...TOPICS_P2, LAHORE_MUSEUM];
+export const TOPICS: Topic[] = [...TOPICS_P0, ...TOPICS_P1, ...TOPICS_P2, LAHORE_MUSEUM, LAHORE_MAP];
 
 export const TOPIC_SLUGS: string[] = TOPICS.map((t) => t.slug);
 

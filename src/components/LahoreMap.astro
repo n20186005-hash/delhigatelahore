@@ -1,0 +1,44 @@
+---
+import type { Locale, TopicSection } from '../data/topic-types';
+interface Props { locale: Locale; sections: TopicSection[] }
+const { locale, sections } = Astro.props;
+const label = (en: string, ur: string) => locale === 'en' ? en : ur;
+const routes = [
+  ['#8c3922', 78, 135, 'M150 140 Q122 119 78 135', label('Wazir Khan', 'مسجد وزیر خان')],
+  ['#246548', 216, 260, 'M150 140 Q212 185 216 260', label('Bagh-e-Jinnah', 'باغ جناح')],
+  ['#155987', 254, 76, 'M150 140 Q217 130 254 76', label('Shalimar', 'شالامار باغ')],
+  ['#713f82', 69, 228, 'M150 140 Q99 172 69 228', label('Lahore Museum', 'لاہور عجائب گھر')],
+  ['#835706', 57, 39, 'M150 140 Q138 58 57 39', label('Hiran Minar', 'ہرن مینار')]
+] as const;
+---
+<figure class="card">
+  <svg width="320" height="320" viewBox="0 0 320 320" role="img" aria-labelledby="map-heading map-description">
+    <title id="map-heading">{label('Five outings from Delhi Gate', 'دہلی گیٹ سے پانچ سیرگاہیں')}</title>
+    <desc id="map-description">{label('Wazir Khan lies west, the park southeast, Shalimar northeast, the museum southwest and Hiran Minar northwest.', 'مسجد وزیر خان مغرب، باغ جناح جنوب مشرق، شالامار شمال مشرق، عجائب گھر جنوب مغرب اور ہرن مینار شمال مغرب میں ہیں۔')}</desc>
+    <rect width="320" height="320" rx="16" fill="#fcf3df"/>
+    <path d="M141 11l6 13-6-4-6 4z" fill="#452617"/>
+    <text x="141" y="41">{label('N','شمال')}</text>
+    {routes.map(([color,x,y,d,name],i) => (
+      <g>
+        <path d={d} stroke={color} stroke-width="3" fill="none" stroke-dasharray="5 4"/>
+        <circle cx={x} cy={y} r="15" fill={color}/>
+        <text x={x} y={y+5} fill="white" direction="ltr">{i+1}</text>
+        <text x={x} y={y+36}>{name}</text>
+      </g>
+    ))}
+    <path d="M135 153v-31h6v5h6v-5h6v5h6v-5h6v31h-10v-11q0-5-5-8-5 3-5 8v11z" fill="#632b20"/>
+    <text x="204" y="156" stroke="#fcf3df" stroke-width="5" paint-order="stroke">{label('Delhi Gate','دہلی گیٹ')}</text>
+  </svg>
+  <figcaption>{label('Schematic only. Choose a number to see its three stops. Dashed lines show direction, not streets or distances.', 'یہ خاکہ صرف سمت دکھاتا ہے۔ ہر راستے کے تین مقامات دیکھنے کے لیے نمبر چنیں۔ لکیریں سڑکیں یا فاصلے نہیں دکھاتیں۔')}</figcaption>
+  <nav aria-label={label('Choose an outing','سیر کا راستہ چنیں')}>
+    {routes.map(([color], i) => <a style={{borderInlineStartColor:color}} href={'#route-'+(i+1)}>{sections[i].h}</a>)}
+  </nav>
+</figure>
+<style>
+  figure { margin: 0; min-width: 0; }
+  svg { display: block; width: 100%; max-width: 32rem; height: auto; margin: auto; }
+  text { font: bold 14px system-ui, sans-serif; text-anchor: middle; }
+  nav { display: grid; gap: .5rem; margin-block-start: 1rem; }
+  a { display: flex; align-items: center; padding-inline: .75rem; border-inline-start: 5px solid; min-height: 48px; text-decoration: underline; }
+  a:focus-visible { outline: 3px solid currentColor; }
+</style>

@@ -131,7 +131,7 @@ const EXPECTED = [
   'history', 'architecture', 'walled-city-gates', 'royal-trail-history',
   'photography-spots', 'heritage-conservation',
   'one-hour-itinerary', 'two-hour-walking-tour', 'half-day-itinerary',
-  'full-day-lahore-itinerary', 'delhi-gate-to-lahore-fort', 'self-guided-walking-tour'
+  'full-day-lahore-itinerary', 'delhi-gate-to-lahore-fort', 'self-guided-walking-tour', 'lahore-travel-map'
 ];
 const missing = EXPECTED.filter((s) => !enSlugs.includes(s));
 const extra = enSlugs.filter((s) => !EXPECTED.includes(s));

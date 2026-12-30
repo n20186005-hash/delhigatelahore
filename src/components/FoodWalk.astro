@@ -1,0 +1,26 @@
+---
+import type { Locale } from '../data/topic-types';
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const url = 'https://www.viator.com/tours/Lahore/Chauffeur-Lahore-Airport-Round-Trip-Private-Transfers/d50344-264450P32?pid=P00339361&mcid=42383&medium=link&campaign=delhigatelahore-com';
+---
+<aside class="card">
+  {locale === 'en' ? <>
+    <h3>Prefer a guided evening food walk?</h3>
+    <p>When the public passage through Delhi Gate is open, you can explore it independently by day. Check access and any fees with local staff on the day. For help finding tastings and arranging hammam entry, you can choose this separate paid walk.</p>
+    <p>Viator lists a 6 pm Delhi Gate meeting and a return to the gate after 3–4 hours. The Walled City walk includes tastings, a final meal and Shahi Hammam admission, with a stop at Wazir Khan Mosque. Hotel transfers are excluded. Confirm the date, dietary needs, access and return ride first. Respect prayer restrictions and check current local safety advice before an evening visit.</p>
+    <p>We may earn a commission if you book through this link. Viator handles booking and applies its own cookie and cancellation terms.</p>
+  </> : <>
+    <h3>شام کو رہنما کے ساتھ کھانے کی سیر؟</h3>
+    <p>دہلی گیٹ کا عوامی راستہ کھلا ہو تو دن کے وقت خود سیر کر سکتے ہیں۔ اسی روز مقامی انتظامیہ سے راستہ کھلنے اور کسی بھی فیس کی تصدیق کریں۔ کھانے چکھنے اور حمام کے داخلے کا انتظام آسان بنانے کے لیے الگ معاوضے پر یہ سیر چن سکتے ہیں۔</p>
+    <p>وائی ایٹر کے مطابق شام ۶ بجے دہلی گیٹ پر ملاقات اور ۳ سے ۴ گھنٹے بعد وہیں واپسی ہے۔ اندرون شہر میں کھانے چکھنا، آخر میں کھانا اور شاہی حمام کا ٹکٹ شامل ہیں۔ مسجد وزیر خان پر بھی قیام ہے۔ ہوٹل سے لانا اور چھوڑنا شامل نہیں۔ تاریخ، غذائی ضرورت، داخلے اور واپسی کی سواری کی پہلے تصدیق کریں۔ نماز کی پابندیوں کا احترام کریں اور شام کو نکلنے سے پہلے مقامی حفاظتی ہدایات دیکھیں۔</p>
+    <p>اس لنک سے بکنگ پر ہمیں کمیشن مل سکتا ہے۔ بکنگ وائی ایٹر پر ہوتی ہے جہاں اس کی کوکی اور منسوخی کی شرائط لاگو ہوتی ہیں۔</p>
+  </>}
+  <a href={url} rel="sponsored noopener noreferrer">{locale === 'en' ? 'View the Lahore street food tour on Viator' : 'وائی ایٹر پر اندرون لاہور کے کھانوں کی سیر دیکھیں'} ↗</a>
+</aside>
+<style>
+  aside { min-width: 0; }
+  aside a { display:flex; width:100%; min-height:64px; box-sizing:border-box; padding:.85rem; align-items:center; justify-content:center; color:white; background:#63251e; border-radius:.8rem; font-weight:700; line-height:1.8; text-align:center; overflow-wrap:anywhere; }
+  aside a:hover { background:#401810; color:white; text-decoration:underline; }
+  aside a:focus-visible { outline: 4px solid #174f76; outline-offset: 3px; }
+</style>
